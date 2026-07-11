@@ -1,0 +1,43 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sleep 20; tail -5 /tmp/phase1_run.log 2>/dev/null || echo \"\\(no output yet\\)\")",
+      "Bash(~/Environments/mlx-rag-venv/bin/python -c \"from mlx_lm import load, generate; print\\('✅ mlx_lm imports cleanly now'\\)\")",
+      "Bash(~/Environments/mlx-rag-venv/bin/python -)",
+      "Bash(~/Environments/mlx-rag-venv/bin/python chat.py)",
+      "Bash(awk '{print $5, $9}')",
+      "Bash(~/Environments/mlx-rag-venv/bin/python -c \"import mlx_lm; print\\('mlx_lm still imports OK'\\)\")",
+      "Bash(cd ~/Environments/mlx-rag-venv/lib/python3.12/site-packages *)",
+      "Bash(~/Environments/mlx-rag-venv/bin/python rag_chat.py)",
+      "Bash(command -v psql)",
+      "Bash(psql --version)",
+      "Bash(command -v pg_config)",
+      "Bash(pg_config --version)",
+      "Bash(brew list *)",
+      "Bash(pg_isready)",
+      "Bash(brew services *)",
+      "Bash(brew search *)",
+      "Bash(psql -l)",
+      "Bash(psql -d postgres -tAc \"SELECT name, default_version FROM pg_available_extensions WHERE name='vector';\")",
+      "Bash(psql -d postgres -tAc \"SELECT count\\(*\\) FROM pg_available_extensions;\")",
+      "Bash(pg_config --sharedir)",
+      "Bash(ls -la \"$\\(pg_config --sharedir\\)/extension/\")",
+      "Bash(echo \"-> no vector.control in $\\(pg_config --sharedir\\)/extension/\")",
+      "Bash(brew info *)",
+      "mcp__visualize__read_me",
+      "Bash(uv pip *)",
+      "Bash(~/Environments/mlx-rag-venv/bin/python -c \"import fastapi, uvicorn; print\\('fastapi', fastapi.__version__, '| uvicorn', uvicorn.__version__\\)\")",
+      "Bash(curl -sN -X POST http://127.0.0.1:8000/chat -H 'Content-Type: application/json' -d '{\"question\": \"What is the laptop warranty period?\"}')",
+      "Bash(curl -sN -X POST http://127.0.0.1:8000/chat -H 'Content-Type: application/json' -d '{ *)",
+      "Bash(python3 -c \"import sys,json; print\\(''.join\\(json.loads\\(l[6:]\\)['text'] for l in sys.stdin\\)\\)\")",
+      "Bash(curl -s -m 5 http://127.0.0.1:8000/health)",
+      "Bash(pkill -f \"curl.*8000\")",
+      "Bash(curl -sN -m 30 -X POST http://127.0.0.1:8000/chat -H 'Content-Type: application/json' -d '{ *)",
+      "Bash(echo \"exit code: $?\")",
+      "Bash(~/Environments/mlx-rag-venv/bin/python3 -c \"import json; print\\(''.join\\(json.loads\\(l[6:]\\)['text'] for l in open\\('/tmp/chat_hist.txt'\\) if l.startswith\\('data:'\\) and '\\\\\"token\\\\\"' in l\\)\\)\")",
+      "Bash(pkill -f \"uvicorn server:app\")",
+      "Bash(lsof -ti:8000)",
+      "Bash(echo \"killed old server; port free? $\\(lsof -ti:8000 || echo yes\\)\")"
+    ]
+  }
+}

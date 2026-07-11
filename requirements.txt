@@ -1,0 +1,40 @@
+# ─────────────────────────────────────────────────────────────
+# local-mlx-rag — Python dependencies
+# Installed into the venv at ~/Environments/mlx-rag-venv
+# We add packages phase by phase so every dependency is understood.
+# ─────────────────────────────────────────────────────────────
+
+# ── Phase 1: terminal chat ──
+# The MLX language-model engine. Pulls in: mlx (Apple's array framework),
+# transformers + tokenizers (for the tokenizer/chat template),
+# and huggingface-hub (to download models from Hugging Face).
+mlx-lm
+
+# transformers is only used for tokenization here. The specific release
+# 5.13.0 broke mlx-lm's import (a .register() API change); 5.12.x works fine.
+# So we allow everything EXCEPT the broken 5.13.0 line.
+transformers>=4.44,!=5.13.0,<5.14
+
+# Corporate TLS: this machine is behind Zscaler SSL inspection, so Python's
+# bundled certifi CAs reject Hugging Face. truststore makes Python trust the
+# macOS keychain (which already trusts Zscaler). Call truststore.inject_into_ssl()
+# at the top of any script that downloads models.
+truststore
+
+# ── Phase 3: RAG ──
+# mlx-embeddings: runs embedding models (text -> vectors) natively on MLX.
+# pypdf: read text out of PDF files. (numpy comes in via mlx-lm already.)
+mlx-embeddings
+pypdf
+
+# ── Phase 4: database (Postgres + pgvector) ──
+# psycopg[binary]: the Postgres driver for Python (v3).
+# pgvector: registers the 'vector' type so Python lists <-> vector columns.
+psycopg[binary]
+pgvector
+
+# ── Phase 5: backend (FastAPI) ──
+# fastapi: the web framework. uvicorn: the server that runs it.
+# (Streaming uses FastAPI's built-in StreamingResponse — no extra SSE lib needed.)
+fastapi
+uvicorn[standard]

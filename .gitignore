@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment / secrets
+.env
+*.local
+
+# OS
+.DS_Store
+
+# Local data (documents users drop in, downloaded artifacts)
+data/
+*.log
+
+# Note: the venv lives OUTSIDE this repo (~/Environments/mlx-rag-venv),
+# and models are cached in ~/.cache/huggingface — neither is committed.
